@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import { BottomNav } from "@/components/BottomNav";
+import { DemoProvider } from "@/lib/DemoContext";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ShopBrain — wholesale money partner",
+  title: "ShopBrain — phone accounting for your shops",
   description:
-    "Multi-store orders, deposits, owner approvals, and voice notes for fabric & wholesale shops.",
+    "Approval queue, multi-industry stock, offline-safe logging, and shareable customer storefront links.",
+  icons: {
+    icon: "/icon.svg",
+  },
 };
 
 export default function RootLayout({
@@ -16,8 +20,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <div className="app-shell pb-24">{children}</div>
-        <BottomNav />
+        <DemoProvider>
+          <div className="app-shell pb-24">{children}</div>
+          <BottomNav />
+        </DemoProvider>
       </body>
     </html>
   );
